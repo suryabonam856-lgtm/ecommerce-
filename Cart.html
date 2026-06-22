@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Your Cart</h1>
+
+<div id="cartItems"></div>
+
+<a href="checkout.html">
+<button class="cartbtn">Checkout</button>
+</a>
+
+<script>
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+
+let html="";
+
+cart.forEach(item=>{
+html+=`
+<div class='card'>
+<h2>${item.name}</h2>
+<p>₹${item.price}</p>
+</div>
+`;
+});
+
+document.getElementById("cartItems").innerHTML=html;
+
+</script>
+
+</body>
+</html>
